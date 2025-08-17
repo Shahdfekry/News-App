@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Top 10 Footballers of 2025",
+    "text": "A rundown of the most skillful and impactful football players dominating the 2025 season.",
+    "type": "sports"
+  },
+  {
+    "id": 2,
+    "title": "Mental Health in the Modern Age",
+    "text": "Understanding mental health and how to build daily habits that support a healthy mind.",
+    "type": "health"
+  },
+  {
+    "id": 3,
+    "title": "How AI is Reshaping Business",
+    "text": "Businesses are rapidly adapting to AI tools. Learn how your company can benefit.",
+    "type": "business"
+  },
+  {
+    "id": 4,
+    "title": "Upcoming Movies to Watch in 2025",
+    "text": "A sneak peek into the most anticipated films of the year from Marvel, DC, and more.",
+    "type": "entertainment"
+  },
+  {
+    "id": 5,
+    "title": "The James Webb Space Discoveries",
+    "text": "NASA’s telescope reveals incredible new images and information about our universe.",
+    "type": "science"
+  },
+  {
+    "id": 6,
+    "title": "Top JavaScript Frameworks of the Year",
+    "text": "We break down the best and most popular JavaScript frameworks developers are using in 2025.",
+    "type": "technology"
+  }
+]

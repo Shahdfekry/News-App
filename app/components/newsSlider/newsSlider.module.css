@@ -1,0 +1,165 @@
+/* .sliderContainer {
+  width: 100%;
+  padding: 4rem 0;
+}
+
+.swiperSlide {
+  background-color: transparent;
+  width: 650px;
+  height: 360px;
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(118, 87, 87, 0.25);
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.imageWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.overlay {
+  position: relative;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 1rem;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.description {
+  font-size: 0.875rem;
+  color: #d1d5db;
+  margin-top: 0.25rem;
+  max-height: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.readMore {
+  display: inline-block;
+  margin-top: 0.75rem;
+  background-color: #f97316;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.readMore:hover {
+  background-color: #ea580c;
+} */
+
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.sliderContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.swiperSlide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  object-fit: contain;
+}
+
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 240, 245, 0.8);
+  padding: 2rem 3rem;
+  text-align: center;
+  border-radius: 8px;
+  max-width: 80%;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.overlay h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.readMoreButton {
+  display: inline-block;
+  background-color: black;
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Arrows */
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  font-size: 2rem;
+  color: #000;
+  padding: 0.5rem 1rem;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s;
+}
+
+.navButton:hover {
+  background-color: rgba(255, 105, 180, 0.7);
+}
+
+.prev {
+  left: 1rem;
+}
+
+.next {
+  right: 1rem;
+}
+
+.sliderWrapper :global(.swiper-pagination-bullet) {
+  background-color: rgba(255, 255, 255, 0.4);
+  opacity: 1;
+}
+
+.sliderWrapper :global(.swiper-pagination-bullet-active) {
+  background-color: rgb(255, 182, 193);
+}

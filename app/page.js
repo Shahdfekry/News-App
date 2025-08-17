@@ -1,95 +1,44 @@
-import Image from "next/image";
+import NewsSlider from "@/app/components/newsSlider/newsSlider";
+import CategoryCards from "@/app/components/CategoryCards";
 import styles from "./page.module.css";
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+const apiKey = process.env.NEXT_PUBLIC_API_KEY;
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+async function getData() {
+  const res = await fetch(
+    `${baseUrl}top-headlines?category=general&pageSize=11&country=us&apiKey=${apiKey}`,
+    {
+      next: { revalidate: 60 },
+    }
+  );
+  return res.json();
+}
+
+export default async function Home() {
+  const data = await getData();
+  const topHeadlines = data.articles || [];
+
+  return (
+    <div className={styles.wrapper}>
+      <section className={styles.heroSection}>
+        <h1 className={styles.heroTitle}>Welcome to BlipNews</h1>
+        <p className={styles.heroParagraph}>
+          Dive into the latest headlines and stay informed with real-time
+          updates from across the globe. NewsSphere brings you curated top
+          stories and categorized insights to keep you in the loop with what
+          matters most — from business and technology to health and
+          entertainment.
+        </p>
+      </section>
+
+      <NewsSlider articles={topHeadlines} />
+
+      <div className={styles.sectionDivider}>
+        <h2 className={styles.heading}>News Categories</h2>
+      </div>
+
+      <CategoryCards />
     </div>
   );
 }
